@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+ultralytics
+torch      # hoặc torch==<phiên bản bạn đang dùng>
+pillow

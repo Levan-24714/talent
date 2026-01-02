@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Phân loại sản phẩm</title>
+
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="manifest" href="/static/manifest.json" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Phân loại sản phẩm" />
+    <link rel="apple-touch-icon" href="/static/icon-192.png" />
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/static/sw.js")
+          .then(() => console.log("Service Worker registered"))
+          .catch((err) => console.error("SW registration failed:", err));
+      }
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+
+    <style>
+      .result-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .result-table th, .result-table td {
+        border: 1px solid #e5e7eb;
+        padding: 10px;
+        vertical-align: top;
+      }
+      .result-table th {
+        background: #f8fafc;
+        font-weight: 700;
+      }
+      .result-table td { background: #fff; }
+      .table-scroll { width: 100%; overflow-x: auto; }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Hệ thống phân loại danh mục sản phẩm</h1>
+        <p>Dán mô tả hoặc tải file lên để hệ thống dự đoán danh mục sản phẩm.</p>
+      </header>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab1">📌 Phân loại 1 sản phẩm</button>
+          <button class="tab-btn" data-tab="tab2">📁 Phân loại bằng file</button>
+        </div>
+
+        <div class="content">
+          <!-- TAB 1 -->
+          <section id="tab1" class="tab-panel active">
+            <div class="panel-title">
+              <h2>Phân loại 1 sản phẩm</h2>
+              <span>(Copy mô tả → Dự đoán danh mục)</span>
+            </div>
+
+            <div class="grid">
+              <div>
+                <label for="desc">Mô tả sản phẩm</label>
+                <textarea id="desc" placeholder="Dán mô tả sản phẩm vào đây..."></textarea>
+              </div>
+
+              <div class="row">
+                <button class="btn btn-primary" id="btnPredictText">Phân loại</button>
+                <button class="btn btn-outline" id="btnClearText">Xoá</button>
+              </div>
+
+              <div class="result" id="resultText" style="display: none">
+                <div class="row" style="justify-content: space-between">
+                  <div class="badge" id="predCategory">Danh mục: —</div>
+                  <div class="muted" id="predConf">Độ tin cậy: —</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="table-scroll" id="textTableWrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2 -->
+          <section id="tab2" class="tab-panel">
+            <div class="panel-title">
+              <h2>Phân loại nhiều sản phẩm bằng file</h2>
+              <span>(Upload CSV/Excel → Trả file đã phân loại)</span>
+            </div>
+
+            <div class="grid">
+              <div>
+                <label for="fileInput">Tải file lên (CSV / XLSX)</label>
+                <input id="fileInput" type="file" accept=".csv,.xlsx" />
+              </div>
+
+              <div class="row">
+                <button class="btn btn-primary" id="btnPredictFile">Tải lên & phân loại</button>
+                <button class="btn btn-outline" id="btnClearFile">Xoá file</button>
+              </div>
+
+              <div class="result" id="resultFile" style="display: none">
+                <div class="row" style="justify-content: space-between">
+                  <div class="badge" id="fileStatus">Trạng thái: —</div>
+                  <div class="muted" id="fileInfo">—</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="table-scroll" id="fileTableWrap"></div>
+
+                <div class="divider"></div>
+
+                <a
+                  id="downloadLink"
+                  href="#"
+                  class="btn btn-outline"
+                  style="text-decoration: none; width: fit-content"
+                >
+                  ⬇ Tải file kết quả
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer>© 2025 • Demo phân loại danh mục sản phẩm</footer>
+    </div>
+
+    <script src="/static/scripts.js"></script>
+  </body>
+</html>
